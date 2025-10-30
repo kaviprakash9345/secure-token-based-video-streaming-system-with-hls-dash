@@ -1,0 +1,11 @@
+{
+    "configurations": [
+        
+        {
+            "type": "chrome",
+            "name": "https://localhost:2323",
+            "request": "launch",
+            "url": "https://localhost:2323"
+        }
+    ]
+}

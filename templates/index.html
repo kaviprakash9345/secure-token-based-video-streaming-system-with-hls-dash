@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}DynamiProject - Secure Video Streaming{% endblock %}
+
+{% block content %}
+<body>
+    <div class="container">
+        <header class="hero text-center mb-5">
+            <h1 class="brand"><span class="brand-icon">🔒</span> <span class="brand-text">DynamiProject</span></h1>
+            <p class="subtitle">Secure Video Streaming Platform</p>
+        </header>
+
+        <main>
+            <!-- Video Selection Section -->
+            <section class="video-selection" id="videoSelection">
+                <div class="selection-card">
+                    <h2>Available Videos</h2>
+                {% if videos %}
+                    <div class="video-grid">
+                        {% for video in videos %}
+                        <div class="video-card" data-video-id="{{ video.id }}">
+                            <div class="video-info">
+                                <h3>{{ video.filename }}</h3>
+                                <p>Size: {{ "%.2f"|format(video.size / 1024 / 1024) }} MB</p>
+                            </div>
+                            <button class="play-btn" onclick="requestVideoAccess('{{ video.id }}')">
+                                ▶️ Play Video
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="no-videos">
+                        <p>No videos available. Please add video files to the 'videos' directory.</p>
+                        <p>Supported formats: MP4, AVI, MOV, MKV, WebM, FLV</p>
+                    </div>
+                {% endif %}
+                </div>
+            </section>
+
+            <!-- Video Player Section -->
+            <section class="video-player-section" id="videoPlayerSection" style="display: none;">
+                <div class="player-container">
+                    <div class="watermark" id="videoWatermark">DynamiProject • Secure</div>
+                    <video 
+                        id="videoPlayer" 
+                        controls 
+                        preload="none">
+                        Your browser does not support the video tag.
+                    </video>
+                    
+                    <div class="player-controls">
+                        <button id="fullscreenBtn" class="control-btn">🔳 Enter Fullscreen</button>
+                        <button id="backBtn" class="control-btn" onclick="goBackToSelection()">← Back to Videos</button>
+                    </div>
+                </div>
+
+                <div class="video-info-panel">
+                    <h3 id="currentVideoTitle">Loading...</h3>
+                    <div class="session-info">
+                        <p>Session Status: <span id="sessionStatus">Active</span></p>
+                        <p>Token Expires: <span id="tokenExpiry">--</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Overlay -->
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Processing video... Please wait</p>
+            </div>
+
+            <!-- Error Modal -->
+            <div class="modal" id="errorModal" style="display: none;">
+                <div class="modal-content">
+                    <h3>⚠️ Session Expired</h3>
+                    <p id="errorMessage">Your video session has expired. Please reload to watch again.</p>
+                    <button onclick="closeErrorModal()" class="modal-btn">Close</button>
+                    <button onclick="location.reload()" class="modal-btn primary">Reload Page</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>DynamiProject 2025 - Secure Video Streaming with Token-Based Access</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
+</html>
